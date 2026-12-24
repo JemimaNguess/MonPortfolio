@@ -42,7 +42,10 @@ window.JN = window.JN || {};
       centers.push([cx, cy]);
       const g = el('g', { class: 'cluster' }, svg);
 
-      const techs = [...cat.querySelectorAll('.chips li')].map((li) => li.textContent.trim());
+      // Étoiles = technologies principales (complétées par les autres si l'univers en a peu).
+      const names = (sel) => [...cat.querySelectorAll(sel)].map((li) => li.textContent.trim());
+      let techs = names('.chips--main li');
+      if (techs.length < 3) techs = techs.concat(names('.chips--also li')).slice(0, 3);
       const pts = techs.map((_, k) => {
         const a = angle + Math.PI / 2 + (k / techs.length) * Math.PI * 2 + i * 0.6;
         const r = SPREAD * (k % 2 ? 0.78 : 1);
