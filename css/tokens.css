@@ -1,0 +1,63 @@
+/* ==========================================================================
+   Digital Elegance — design tokens
+   Source : charte graphique officielle de Jemima N'Guessan
+   ========================================================================== */
+:root {
+  /* Palette officielle */
+  --violet: #35204E;      /* Violet profond */
+  --lavande: #BCA5DC;     /* Lavande */
+  --rose: #DDAFC2;        /* Rose poudré */
+  --or: #C5A15B;          /* Or champagne */
+  --prune: #141218;       /* Noir prune */
+  --lilas: #F7F3FA;       /* Blanc lilas */
+
+  /* Dérivés (mêmes teintes, opacités / luminosités) */
+  --or-clair: #E2C98F;
+  --or-fonce: #9C7A3C;
+  --violet-vif: #6B3FA0;
+  --prune-2: #1B1722;
+  --prune-3: #241D2E;
+  --ligne: rgb(188 165 220 / 0.14);
+  --ligne-or: rgb(197 161 91 / 0.35);
+  --texte: var(--lilas);
+  --texte-doux: rgb(247 243 250 / 0.72);
+  --texte-discret: rgb(188 165 220 / 0.8);
+
+  --grad-or: linear-gradient(115deg, var(--or-fonce) 0%, var(--or) 35%, var(--or-clair) 55%, var(--or) 75%, var(--or-fonce) 100%);
+  --grad-violet: radial-gradient(120% 80% at 70% 20%, rgb(107 63 160 / 0.35), transparent 60%);
+
+  /* Typographies */
+  --f-titre: "Space Grotesk", system-ui, sans-serif;
+  --f-texte: "Inter", system-ui, sans-serif;
+  --f-elegant: "Playfair Display", Georgia, serif;
+
+  /* Échelle typographique fluide */
+  --t-xs: clamp(0.72rem, 0.7rem + 0.1vw, 0.8rem);
+  --t-sm: clamp(0.85rem, 0.82rem + 0.15vw, 0.95rem);
+  --t-md: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --t-lg: clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem);
+  --t-xl: clamp(1.6rem, 1.3rem + 1.4vw, 2.5rem);
+  --t-2xl: clamp(2.2rem, 1.6rem + 3vw, 4rem);
+  --t-display: clamp(3rem, 1.6rem + 7.2vw, 8.5rem);
+
+  /* Espacements */
+  --gutter: clamp(1rem, 0.6rem + 2vw, 2.5rem);
+  --section-y: clamp(5rem, 3rem + 8vw, 10rem);
+  --max: 1280px;
+  --radius: 18px;
+  --radius-sm: 10px;
+
+  /* Mouvement */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur: 0.6s;
+
+  /* Calques */
+  --z-scene: 0;
+  --z-content: 2;
+  --z-nav: 50;
+  --z-menu: 60;
+  --z-progress: 70;
+  --z-cursor: 90;
+  --z-intro: 100;
+}

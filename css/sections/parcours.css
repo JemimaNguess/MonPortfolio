@@ -1,0 +1,85 @@
+/* ==========================================================================
+   F & G. Parcours : section claire « blanc lilas », fil d'or qui se dessine
+   ========================================================================== */
+.parcours {
+  color: var(--prune);
+  background:
+    radial-gradient(50% 60% at 100% 0%, rgb(188 165 220 / 0.45), transparent 70%),
+    radial-gradient(40% 50% at 0% 100%, rgb(221 175 194 / 0.4), transparent 70%),
+    var(--lilas);
+}
+.parcours .s-eyebrow { color: var(--violet); }
+.parcours .s-num { color: var(--or-fonce); }
+.parcours .s-title em { color: var(--violet-vif); }
+.parcours :focus-visible { outline-color: var(--violet); }
+.parcours .placeholder { color: #9b3d63; border-color: #b0577b; }
+
+.parcours__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2.5rem, 6vw, 6rem);
+}
+.thread-block__title {
+  font-size: var(--t-lg);
+  font-weight: 500;
+  color: var(--violet);
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgb(53 32 78 / 0.15);
+}
+
+.thread {
+  --draw: 1;
+  position: relative;
+  list-style: none;
+  padding: 0 0 0 2.25rem;
+  display: grid;
+  gap: 2.25rem;
+}
+.thread::before,
+.thread::after {
+  content: "";
+  position: absolute;
+  left: 6px; top: 6px; bottom: 6px;
+  width: 2px;
+}
+.thread::before { background: rgb(53 32 78 / 0.1); }
+.thread::after {
+  background: linear-gradient(180deg, var(--or-clair), var(--or), var(--or-fonce));
+  transform-origin: top;
+  transform: scaleY(var(--draw));
+}
+.thread__item { position: relative; }
+.thread__item::before {
+  /* étoile 4 branches sur le fil */
+  content: "";
+  position: absolute;
+  left: calc(-2.25rem - 3px);
+  top: 0.15rem;
+  width: 20px; height: 20px;
+  background: var(--or);
+  clip-path: path("M10 0c.5 5.3 4.7 9.5 10 10-5.3.5-9.5 4.7-10 10-.5-5.3-4.7-9.5-10-10C5.3 9.5 9.5 5.3 10 0Z");
+  transition: transform 0.6s var(--ease-out);
+}
+.thread__item:hover::before { transform: rotate(90deg) scale(1.2); }
+.thread__item--todo::before { background: rgb(53 32 78 / 0.25); }
+.thread__date {
+  font-size: var(--t-xs);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--or-fonce);
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+.thread__item h4 { font-size: var(--t-lg); color: var(--prune); margin-bottom: 0.25rem; }
+.thread__place {
+  font-family: var(--f-elegant);
+  font-style: italic;
+  color: var(--violet-vif);
+  margin-bottom: 0.5rem;
+}
+.thread__item > p:last-child:not(.thread__place):not(.thread__date) { color: rgb(20 18 24 / 0.75); font-size: var(--t-sm); }
+
+@media (max-width: 860px) {
+  .parcours__grid { grid-template-columns: 1fr; }
+}

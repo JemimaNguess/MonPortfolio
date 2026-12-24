@@ -1,0 +1,230 @@
+/* ==========================================================================
+   A. Accueil : scène 3D (planète de verre + anneau d'or) et nom expressif
+   ========================================================================== */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding-block: 6.5rem 1.5rem;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(60% 55% at 72% 45%, rgb(107 63 160 / 0.32), transparent 70%),
+    radial-gradient(40% 40% at 15% 85%, rgb(221 175 194 / 0.08), transparent 70%),
+    linear-gradient(180deg, var(--prune) 0%, var(--prune-2) 100%);
+}
+
+/* Canvas Three.js : couvre toute la section, derrière le contenu */
+.hero__scene {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-scene);
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.6s var(--ease-out);
+}
+.hero__scene.is-ready { opacity: 1; }
+
+/* Fondu bas vers la section suivante */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 25%;
+  background: linear-gradient(transparent, var(--prune));
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero__grid {
+  position: relative;
+  z-index: var(--z-content);
+  flex: 1;
+  display: grid;
+  align-content: center;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(2rem, 4vw, 4rem);
+}
+
+/* ---------- Texte ---------- */
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+  font-size: var(--t-xs);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--lavande);
+}
+.hero__eyebrow .rule {
+  width: 42px; height: 1px;
+  background: var(--grad-or);
+}
+
+.hero__title {
+  font-size: var(--t-display);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  margin-bottom: 1.75rem;
+}
+.hero__title .line { display: block; overflow: hidden; padding-bottom: 0.08em; }
+.hero__title .line > span { display: inline-block; }
+.hero__title .last {
+  font-family: var(--f-elegant);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  padding-left: clamp(1rem, 6vw, 5.5rem);
+}
+
+.hero__role {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  padding-left: 1.1rem;
+  border-left: 1px solid var(--ligne-or);
+  font-family: var(--f-titre);
+  font-size: clamp(1.05rem, 0.95rem + 0.45vw, 1.35rem);
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+}
+.hero__role .sep { display: none; }
+.hero__role span:last-child { color: var(--lavande); font-weight: 400; }
+
+.hero__slogan {
+  font-family: var(--f-elegant);
+  font-style: italic;
+  font-size: var(--t-xl);
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+.hero__slogan .w { display: inline-block; }
+
+.hero__lead {
+  max-width: 34rem;
+  color: var(--texte-doux);
+  margin-bottom: 2.5rem;
+}
+
+.hero__actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+/* ---------- Visuel : monogramme dans la planète ---------- */
+.hero__visual {
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  max-width: 560px;
+  justify-self: center;
+  display: grid;
+  place-items: center;
+}
+.hero__logo {
+  position: relative;
+  z-index: 2;
+  width: 46%;
+  height: auto;
+  filter:
+    drop-shadow(0 0 22px rgb(188 165 220 / 0.35))
+    drop-shadow(0 18px 30px rgb(0 0 0 / 0.45));
+  will-change: transform;
+}
+/* Crochets d'angle (charte) */
+.hero__visual .corner {
+  position: absolute;
+  width: 26px; height: 26px;
+  border-color: var(--ligne-or);
+  border-style: solid;
+  border-width: 0;
+}
+.corner--tl { top: 4%; left: 4%; border-top-width: 1px !important; border-left-width: 1px !important; }
+.corner--br { bottom: 4%; right: 4%; border-bottom-width: 1px !important; border-right-width: 1px !important; }
+
+/* Repli sans WebGL : planète en CSS */
+.hero__fallback {
+  position: absolute;
+  inset: 18%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, rgb(247 243 250 / 0.35), transparent 30%),
+    radial-gradient(circle at 50% 50%, rgb(107 63 160 / 0.55), rgb(53 32 78 / 0.85) 70%);
+  box-shadow: inset 0 0 60px rgb(188 165 220 / 0.35), 0 0 80px rgb(107 63 160 / 0.35);
+}
+.hero__fallback::after {
+  content: "";
+  position: absolute;
+  inset: 38% -22%;
+  border: 2px solid var(--or);
+  border-radius: 50%;
+  transform: rotate(-18deg);
+  box-shadow: 0 0 20px rgb(197 161 91 / 0.5);
+}
+.has-webgl .hero__fallback { display: none; }
+
+/* ---------- Bas de section ---------- */
+.hero__foot {
+  position: relative;
+  margin-top: 2.5rem;
+  z-index: var(--z-content);
+}
+.hero__foot .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--t-xs);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--texte-discret);
+}
+.scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.scroll-cue__line {
+  position: relative;
+  width: 1px; height: 44px;
+  background: var(--ligne);
+  overflow: hidden;
+}
+.scroll-cue__line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--or);
+  animation: cue 2.2s var(--ease-in-out) infinite;
+}
+@keyframes cue {
+  0% { transform: translateY(-100%); }
+  60%, 100% { transform: translateY(100%); }
+}
+.hero__code {
+  font-family: var(--f-titre);
+  letter-spacing: 0.1em;
+  color: var(--lavande);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .hero { padding-block: 5.5rem 1.5rem; }
+  .hero__grid { grid-template-columns: 1fr; gap: 0.5rem; }
+  .hero__visual { order: -1; max-width: min(78vw, 400px); }
+  .hero__text { text-align: left; }
+}
+@media (max-width: 560px) {
+  .hero__visual { max-width: 64vw; margin-bottom: -1rem; }
+  .hero__eyebrow { margin-bottom: 1.1rem; }
+  .hero__title { margin-bottom: 1.25rem; }
+  .hero__title .last { padding-left: 0; }
+  .hero__actions .btn { flex: 1 1 100%; justify-content: center; }
+  .hero__foot .hero__code { display: none; }
+  .hero__foot .container { justify-content: center; }
+}
+@media (max-height: 640px) and (min-width: 961px) {
+  .hero__title { font-size: clamp(3rem, 9vh, 6rem); }
+}

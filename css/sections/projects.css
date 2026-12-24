@@ -1,0 +1,222 @@
+/* ==========================================================================
+   D. Projets : galerie immersive (défilement horizontal sur grand écran)
+   ========================================================================== */
+.projects {
+  background:
+    radial-gradient(70% 60% at 50% 0%, rgb(53 32 78 / 0.85), transparent 70%),
+    linear-gradient(180deg, var(--prune), var(--prune-2));
+  border-top: 1px solid var(--ligne);
+}
+.projects__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+}
+.projects__counter {
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  font-family: var(--f-titre);
+  font-size: var(--t-sm);
+  letter-spacing: 0.2em;
+  color: var(--texte-discret);
+  display: none;
+}
+.projects__current {
+  font-family: var(--f-elegant);
+  font-style: italic;
+  font-size: var(--t-xl);
+  letter-spacing: 0;
+  color: var(--or);
+}
+
+/* Disposition par défaut (mobile, sans JS) : pile verticale */
+.projects__track {
+  display: grid;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  width: min(100% - 2 * var(--gutter), var(--max));
+  margin-inline: auto;
+}
+
+/* Disposition horizontale (activée par JS sur grand écran) */
+.projects.is-horizontal { padding-bottom: 0; }
+.projects.is-horizontal .projects__pin {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+.projects.is-horizontal .s-head { margin-bottom: 1.5rem; }
+.projects.is-horizontal .s-title { font-size: clamp(2rem, 1rem + 2.6vw, 3.25rem); }
+.projects.is-horizontal .project__visual { aspect-ratio: 16 / 11; max-height: 52vh; }
+.projects.is-horizontal .project__desc { margin-bottom: 1rem; }
+.projects.is-horizontal .project__meta { gap: 0.6rem; margin-bottom: 1rem; }
+.projects.is-horizontal .project .tags { margin-bottom: 1.1rem; }
+.projects.is-horizontal .projects__counter { display: block; margin-bottom: 1.5rem; }
+.projects.is-horizontal .projects__track {
+  display: flex;
+  width: max-content;
+  gap: 3vw;
+  padding-inline: max(var(--gutter), (100vw - var(--max)) / 2);
+  margin: 0;
+  will-change: transform;
+}
+.projects.is-horizontal .project { width: min(80vw, 1120px); }
+
+/* ---------- Carte projet ---------- */
+.project {
+  --accent: 188 165 220;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: center;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--ligne);
+  border-radius: calc(var(--radius) + 8px);
+  background: linear-gradient(140deg, rgb(36 29 46 / 0.9), rgb(20 18 24 / 0.9));
+  transition: border-color 0.5s;
+}
+.project:hover { border-color: rgb(var(--accent) / 0.4); }
+
+.project__visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(80% 70% at 30% 20%, rgb(var(--accent) / 0.35), transparent 60%),
+    radial-gradient(60% 60% at 90% 100%, rgb(197 161 91 / 0.18), transparent 70%),
+    linear-gradient(160deg, var(--violet), var(--prune));
+  transform-style: preserve-3d;
+  transition: transform 0.6s var(--ease-out);
+  will-change: transform;
+}
+.project__visual::after {
+  /* hachures //// de la charte */
+  content: "";
+  position: absolute;
+  right: 6%; bottom: 8%;
+  width: 70px; height: 18px;
+  background: repeating-linear-gradient(-60deg, rgb(var(--accent) / 0.55) 0 4px, transparent 4px 10px);
+}
+.project__index {
+  position: absolute;
+  left: 6%; top: 2%;
+  font-family: var(--f-elegant);
+  font-style: italic;
+  font-size: clamp(4rem, 9vw, 8rem);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(var(--accent) / 0.45);
+  transform: translateZ(30px);
+}
+.project__motif {
+  width: 46%;
+  fill: none;
+  stroke: rgb(var(--accent));
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 12px rgb(var(--accent) / 0.5));
+  transform: translateZ(60px);
+  transition: transform 0.8s var(--ease-out);
+}
+.project__motif .scan { stroke: var(--or); animation: scan 3s var(--ease-in-out) infinite; }
+@keyframes scan {
+  0%, 100% { transform: translateY(-38px); opacity: 0.2; }
+  50% { transform: translateY(38px); opacity: 1; }
+}
+.project__visual:hover .project__motif { transform: translateZ(60px) scale(1.08); }
+.project__badge {
+  position: absolute;
+  left: 6%; bottom: 7%;
+  font-size: var(--t-xs);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--rose);
+}
+
+.project__body { padding: 0.5rem clamp(0rem, 1vw, 1rem) 0.5rem 0; }
+.project__kicker {
+  font-size: var(--t-xs);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--or);
+  margin-bottom: 0.75rem;
+}
+.project__title { font-size: var(--t-xl); margin-bottom: 0.9rem; }
+.project__title a { background: linear-gradient(var(--or), var(--or)) 0 100% / 0 1px no-repeat; transition: background-size 0.6s var(--ease-out); }
+.project__title a:hover { background-size: 100% 1px; }
+.project__desc { color: var(--texte-doux); margin-bottom: 1.25rem; }
+.project__meta { display: grid; gap: 0.9rem; margin-bottom: 1.25rem; }
+.project__meta dt {
+  font-size: var(--t-xs);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--lavande);
+  margin-bottom: 0.15rem;
+}
+.project__meta dd { margin: 0; font-size: var(--t-sm); color: var(--texte-doux); }
+.project .tags { margin-bottom: 1.5rem; }
+.project__links { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+
+@media (max-width: 860px) {
+  .project { grid-template-columns: 1fr; }
+  .project__body { padding: 0.25rem 0.5rem 0.75rem; }
+}
+
+/* ---------- Aperçu par capture d'écran (projets en ligne) ---------- */
+.project__visual--shot { place-items: stretch; }
+.project__visual--shot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  z-index: -1;
+  transform: scale(1.04);
+  transition: transform 1.2s var(--ease-out), filter 0.8s;
+  filter: saturate(0.9);
+}
+.project__visual--shot::before {
+  /* voile prune pour garder l'univers Digital Elegance */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(200deg, transparent 40%, rgb(20 18 24 / 0.85)), linear-gradient(0deg, rgb(53 32 78 / 0.25), rgb(53 32 78 / 0.25));
+  transition: opacity 0.8s;
+}
+.project__visual--shot:hover img { transform: scale(1); filter: saturate(1.05); }
+.project__visual--shot:hover::before { opacity: 0.55; }
+.project__visual--shot .project__index,
+.project__visual--shot .project__badge { z-index: 1; }
+.project__visual--shot .project__index { -webkit-text-stroke: 1px rgb(247 243 250 / 0.75); }
+.project__visual--shot::after { z-index: 1; }
+
+.project__badge--live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--lilas);
+}
+.project__badge--live .dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #7fd8a6;
+  box-shadow: 0 0 0 0 rgb(127 216 166 / 0.6);
+  animation: live 2s ease-out infinite;
+}
+@keyframes live { to { box-shadow: 0 0 0 10px rgb(127 216 166 / 0); } }
+
+.project__more {
+  font-size: var(--t-sm);
+  color: var(--lavande);
+  padding: 0.4rem 0.25rem;
+  transition: color 0.3s;
+}
+.project__more:hover { color: var(--or); }

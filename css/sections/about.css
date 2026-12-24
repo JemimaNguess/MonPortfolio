@@ -1,0 +1,226 @@
+/* ==========================================================================
+   B. À propos : mise en page éditoriale, portrait en arche, valeurs
+   ========================================================================== */
+.about {
+  background:
+    radial-gradient(50% 40% at 0% 30%, rgb(107 63 160 / 0.18), transparent 70%),
+    var(--prune);
+}
+.about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: start;
+}
+
+/* ---------- Portrait ---------- */
+.portrait {
+  position: sticky;
+  top: 7rem;
+  max-width: 420px;
+  width: 100%;
+  justify-self: center;
+}
+.portrait__arch {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 999px 999px 24px 24px;
+  overflow: hidden;
+  padding: 8px;
+  background: linear-gradient(160deg, var(--or-clair), var(--or-fonce) 35%, var(--violet) 65%, var(--lavande));
+  box-shadow: 0 40px 80px -30px rgb(107 63 160 / 0.6), 0 0 0 1px var(--ligne);
+}
+.portrait__arch picture,
+.portrait__arch img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  border-radius: 999px 999px 18px 18px;
+}
+.portrait__arch::after {
+  /* voile violet très léger en bas : fond blanc de la photo intégré à l'univers */
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 999px 999px 18px 18px;
+  background: linear-gradient(180deg, transparent 55%, rgb(53 32 78 / 0.35));
+  pointer-events: none;
+}
+.portrait__orbit {
+  position: absolute;
+  inset: -4% -12%;
+  width: 124%;
+  height: 108%;
+  pointer-events: none;
+  overflow: visible;
+}
+.portrait__orbit ellipse {
+  fill: none;
+  stroke: var(--or);
+  stroke-width: 1.2;
+  stroke-dasharray: 1400;
+  stroke-dashoffset: var(--orbit, 0);
+  filter: drop-shadow(0 0 6px rgb(197 161 91 / 0.6));
+}
+.portrait__star { position: absolute; }
+.portrait__star--a { top: 6%; right: -2%; width: 26px; height: 26px; animation: twinkle 3.2s ease-in-out infinite; }
+.portrait__star--b { bottom: 22%; left: -6%; width: 16px; height: 16px; animation: twinkle 2.6s ease-in-out 0.8s infinite; }
+@keyframes twinkle {
+  0%, 100% { transform: scale(1) rotate(0); opacity: 1; }
+  50% { transform: scale(0.6) rotate(45deg); opacity: 0.6; }
+}
+.portrait figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  font-size: var(--t-xs);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--texte-discret);
+}
+.portrait figcaption svg { width: 16px; height: 16px; color: var(--or); }
+
+/* ---------- Contenu ---------- */
+.about__lead {
+  font-size: var(--t-lg);
+  line-height: 1.55;
+  color: var(--texte-doux);
+  margin-bottom: 2.5rem;
+}
+.about__lead strong { color: var(--lilas); font-weight: 500; }
+
+.about__quote {
+  position: relative;
+  margin: 0 0 3rem;
+  padding: 2rem 0 2rem 2rem;
+  border-left: 1px solid var(--or);
+}
+.about__quote .sparkle {
+  position: absolute;
+  left: -11px; top: -10px;
+  width: 22px; height: 22px;
+  background: var(--prune);
+}
+.about__quote p {
+  font-family: var(--f-elegant);
+  font-style: italic;
+  font-size: var(--t-xl);
+  line-height: 1.25;
+  color: var(--lilas);
+}
+.about__quote footer {
+  margin-top: 1rem;
+  font-size: var(--t-xs);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--or);
+}
+
+.facets {
+  display: grid;
+  gap: 1px;
+  background: var(--ligne);
+  border: 1px solid var(--ligne);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 2.5rem;
+}
+.facet {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 0.25rem 1rem;
+  padding: 1.6rem 1.75rem;
+  background: var(--prune);
+  transition: background 0.5s var(--ease-out);
+}
+.facet::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 2px;
+  background: var(--grad-or);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.6s var(--ease-out);
+}
+.facet:hover { background: var(--prune-3); }
+.facet:hover::before { transform: scaleY(1); }
+.facet__num {
+  grid-row: span 2;
+  font-family: var(--f-elegant);
+  font-style: italic;
+  font-size: var(--t-lg);
+  color: var(--or);
+}
+.facet h3 { font-size: var(--t-lg); font-weight: 500; }
+.facet p { color: var(--texte-doux); font-size: var(--t-sm); }
+
+.about__facts {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.5rem;
+}
+.about__facts li { font-size: var(--t-sm); }
+.about__facts span {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: var(--t-xs);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--or);
+}
+.about__facts em { color: var(--lavande); font-size: var(--t-md); }
+
+/* ---------- Valeurs de marque ---------- */
+.values {
+  margin-top: var(--section-y);
+  border-block: 1px solid var(--ligne);
+  background: linear-gradient(90deg, transparent, rgb(53 32 78 / 0.35), transparent);
+}
+.values__list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+.value {
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  padding: 2.25rem 1rem;
+  color: var(--texte-doux);
+  font-size: var(--t-sm);
+  letter-spacing: 0.08em;
+  border-right: 1px solid var(--ligne);
+  transition: color 0.4s;
+}
+.value:last-child { border-right: 0; }
+.value svg {
+  width: 46px; height: 46px;
+  color: var(--or);
+  transition: transform 0.6s var(--ease-out), filter 0.6s;
+}
+.value:hover { color: var(--lilas); }
+.value:hover svg { transform: translateY(-4px) scale(1.08); filter: drop-shadow(0 0 10px rgb(197 161 91 / 0.6)); }
+
+@media (max-width: 900px) {
+  .about__grid { grid-template-columns: 1fr; }
+  .portrait { position: relative; top: 0; max-width: 320px; }
+  .values__list { grid-template-columns: repeat(3, 1fr); }
+  .value:nth-child(3) { border-right: 0; }
+  .value:nth-child(-n+3) { border-bottom: 1px solid var(--ligne); }
+}
+@media (max-width: 520px) {
+  .facet { grid-template-columns: 1fr; padding: 1.4rem; }
+  .facet__num { grid-row: auto; }
+  .values__list { grid-template-columns: repeat(2, 1fr); }
+  .value { border-right: 0 !important; border-bottom: 1px solid var(--ligne); padding: 1.5rem 0.5rem; }
+  .value:nth-child(odd) { border-right: 1px solid var(--ligne) !important; }
+  .value:last-child { grid-column: span 2; border-right: 0 !important; border-bottom: 0; }
+}

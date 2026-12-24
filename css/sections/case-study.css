@@ -1,0 +1,128 @@
+/* ==========================================================================
+   Page détaillée d'un projet (étude de cas)
+   ========================================================================== */
+.case-hero {
+  position: relative;
+  padding-block: 10rem 5rem;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 70% at 80% 20%, rgb(107 63 160 / 0.4), transparent 70%),
+    var(--prune);
+}
+.case-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 2.5rem;
+  font-size: var(--t-sm);
+  color: var(--texte-discret);
+}
+.case-back svg { width: 18px; height: 18px; transform: rotate(180deg); transition: transform 0.4s var(--ease-out); }
+.case-back:hover { color: var(--or); }
+.case-back:hover svg { transform: rotate(180deg) translateX(4px); }
+.case-hero h1 { font-size: var(--t-display); line-height: 0.95; max-width: 14ch; margin: 0.75rem 0 1.5rem; }
+.case-hero h1 em { font-weight: 400; }
+.case-hero .lead { font-size: var(--t-lg); color: var(--texte-doux); max-width: 44rem; }
+
+.case-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1px;
+  margin-top: 3.5rem;
+  border: 1px solid var(--ligne);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--ligne);
+}
+.case-facts div { padding: 1.25rem 1.5rem; background: var(--prune-2); }
+.case-facts dt { font-size: var(--t-xs); letter-spacing: 0.2em; text-transform: uppercase; color: var(--or); margin-bottom: 0.35rem; }
+.case-facts dd { margin: 0; font-size: var(--t-sm); }
+
+.case-body { padding-block: var(--section-y); }
+.case-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.35fr) minmax(0, 0.65fr);
+  gap: clamp(1.5rem, 5vw, 5rem);
+  padding-block: 3rem;
+  border-top: 1px solid var(--ligne);
+}
+.case-row h2 { font-size: var(--t-xl); }
+.case-row h2 span { display: block; font-family: var(--f-elegant); font-style: italic; font-weight: 400; font-size: var(--t-md); color: var(--or); margin-bottom: 0.4rem; }
+.case-row p, .case-row li { color: var(--texte-doux); }
+.case-row ul { padding-left: 1.2rem; display: grid; gap: 0.5rem; }
+.case-row li::marker { color: var(--or); content: "✦  "; }
+
+/* Schéma d'architecture */
+.flow {
+  list-style: none;
+  padding: 0 !important;
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem !important;
+}
+.flow li {
+  position: relative;
+  padding: 1.25rem 1rem;
+  border: 1px solid var(--ligne-or);
+  border-radius: var(--radius-sm);
+  background: rgb(53 32 78 / 0.4);
+  text-align: center;
+  font-family: var(--f-titre);
+  color: var(--lilas) !important;
+}
+.flow li::marker { content: none; }
+.flow li small { display: block; font-family: var(--f-texte); font-size: var(--t-xs); color: var(--texte-discret); margin-top: 0.3rem; }
+.flow li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: -1rem; top: 50%;
+  width: 1rem; height: 1px;
+  background: var(--or);
+}
+
+.shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.shot {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  border: 1px dashed rgb(221 175 194 / 0.5);
+  border-radius: var(--radius-sm);
+  color: var(--rose);
+  font-size: var(--t-sm);
+  background: linear-gradient(160deg, rgb(53 32 78 / 0.4), transparent);
+}
+
+.case-next {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  padding-block: 3rem;
+  border-top: 1px solid var(--ligne);
+}
+
+@media (max-width: 760px) {
+  .case-row { grid-template-columns: 1fr; padding-block: 2rem; }
+  .flow { grid-template-columns: 1fr 1fr; }
+  .flow li:nth-child(2)::after { display: none; }
+  .shots { grid-template-columns: 1fr; }
+}
+
+.case-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+.case-shot {
+  margin-top: 3rem;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--ligne-or);
+  box-shadow: 0 50px 100px -40px rgb(107 63 160 / 0.7);
+}
+.case-shot img { width: 100%; height: auto; }
+.case-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.case-compare p { padding: 1.25rem; border: 1px solid var(--ligne); border-radius: var(--radius-sm); background: rgb(36 29 46 / 0.5); }
+.case-compare strong { display: block; margin-bottom: 0.35rem; color: var(--lilas); font-family: var(--f-titre); font-weight: 500; }
+.case-note { font-size: var(--t-sm); margin-top: 1rem; }
+@media (max-width: 760px) {
+  .case-compare { grid-template-columns: 1fr; }
+  .case-note { grid-column: auto !important; }
+}

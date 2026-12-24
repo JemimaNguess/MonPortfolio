@@ -1,0 +1,164 @@
+/* ==========================================================================
+   H. Contact : invitation, canaux, formulaire en verre
+   ========================================================================== */
+.contact {
+  overflow: hidden;
+  background:
+    radial-gradient(60% 70% at 85% 50%, rgb(107 63 160 / 0.4), transparent 70%),
+    radial-gradient(40% 40% at 10% 10%, rgb(197 161 91 / 0.1), transparent 70%),
+    var(--prune);
+}
+.contact::before {
+  /* grand anneau orbital en fond */
+  content: "";
+  position: absolute;
+  right: -20%; top: 10%;
+  width: 90vw; height: 34vw;
+  border: 1px solid rgb(197 161 91 / 0.18);
+  border-radius: 50%;
+  transform: rotate(-14deg);
+  pointer-events: none;
+}
+.contact__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: center;
+}
+.contact__title { font-size: clamp(2.4rem, 1.4rem + 4vw, 5rem); }
+.contact__text { font-size: var(--t-lg); color: var(--texte-doux); margin: -1rem 0 2.5rem; max-width: 30rem; }
+
+/* ---------- Canaux ---------- */
+.channels { list-style: none; padding: 0; display: grid; gap: 0.75rem; }
+.channel {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--ligne);
+  border-radius: var(--radius);
+  background: rgb(36 29 46 / 0.55);
+  transition: border-color 0.4s, background 0.4s, transform 0.5s var(--ease-out);
+}
+.channel:not(.channel--todo):hover { border-color: var(--ligne-or); background: rgb(53 32 78 / 0.55); transform: translateX(6px); }
+.channel__link {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  min-width: 0;
+  font-size: var(--t-sm);
+  overflow-wrap: anywhere;
+}
+.channel__label {
+  display: block;
+  font-size: var(--t-xs);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--texte-discret);
+}
+.channel__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px; height: 46px;
+  border: 1px solid var(--ligne-or);
+  border-radius: 14px;
+  color: var(--or);
+}
+.channel__icon svg { width: 20px; height: 20px; }
+.channel__copy {
+  display: grid;
+  place-items: center;
+  width: 48px; height: 48px;
+  margin-right: 0.5rem;
+  border-radius: 12px;
+  color: var(--lavande);
+  transition: color 0.3s, background 0.3s;
+}
+.channel__copy:hover { color: var(--or); background: rgb(197 161 91 / 0.1); }
+.channel__copy svg { width: 18px; height: 18px; }
+.channel__copy.is-copied { color: var(--or); }
+
+/* ---------- Formulaire ---------- */
+.form {
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: calc(var(--radius) + 8px);
+  border: 1px solid var(--ligne);
+  background: linear-gradient(150deg, rgb(53 32 78 / 0.55), rgb(20 18 24 / 0.6));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.7), inset 0 1px 0 rgb(247 243 250 / 0.06);
+}
+.field { position: relative; border: 0; padding: 0; min-width: 0; }
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 1.4rem 1rem 0.6rem;
+  border: 1px solid var(--ligne);
+  border-radius: var(--radius-sm);
+  background: rgb(20 18 24 / 0.55);
+  color: var(--lilas);
+  font-size: var(--t-md);
+  resize: vertical;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.field textarea { min-height: 140px; }
+.field label {
+  position: absolute;
+  left: 1rem; top: 1rem;
+  font-size: var(--t-md);
+  color: var(--texte-discret);
+  pointer-events: none;
+  transform-origin: left top;
+  transition: transform 0.3s var(--ease-out), color 0.3s;
+}
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--or);
+  box-shadow: 0 0 0 3px rgb(197 161 91 / 0.15);
+}
+.field input:focus + label,
+.field input:not(:placeholder-shown) + label,
+.field textarea:focus + label,
+.field textarea:not(:placeholder-shown) + label {
+  transform: translateY(-0.6rem) scale(0.75);
+  color: var(--or);
+}
+.field.is-invalid input,
+.field.is-invalid textarea { border-color: var(--rose); }
+
+.field--choices legend {
+  margin-bottom: 0.6rem;
+  font-size: var(--t-xs);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--texte-discret);
+}
+.choices { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.choices label { position: relative; cursor: pointer; }
+.choices input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.choices span {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--ligne);
+  border-radius: 999px;
+  font-size: var(--t-sm);
+  color: var(--texte-doux);
+  transition: all 0.3s;
+}
+.choices input:checked + span { border-color: var(--or); color: var(--prune); background: var(--or); }
+.choices input:focus-visible + span { outline: 2px solid var(--or); outline-offset: 3px; }
+.form__submit { justify-self: start; }
+.form__status { min-height: 1.5em; font-size: var(--t-sm); color: var(--lavande); }
+.form__status a { color: var(--or); text-decoration: underline; }
+.form.is-sent .form__status { color: var(--or); }
+
+@media (max-width: 900px) {
+  .contact__grid { grid-template-columns: 1fr; }
+  .form__submit { justify-self: stretch; justify-content: center; }
+}

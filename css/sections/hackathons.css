@@ -1,0 +1,100 @@
+/* ==========================================================================
+   E. Hackathons : tickets d'événement
+   ========================================================================== */
+.hackathons {
+  background:
+    radial-gradient(40% 40% at 90% 10%, rgb(197 161 91 / 0.08), transparent 70%),
+    radial-gradient(50% 50% at 5% 80%, rgb(107 63 160 / 0.2), transparent 70%),
+    var(--prune-2);
+}
+.tickets {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+.ticket {
+  --notch: 16px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 150px;
+  border-radius: var(--radius);
+  background: linear-gradient(120deg, var(--prune-3), var(--prune) 70%);
+  border: 1px solid var(--ligne);
+  /* encoches du ticket */
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at calc(100% - 150px) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--notch) at calc(100% - 150px) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  mask:
+    radial-gradient(circle var(--notch) at calc(100% - 150px) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--notch) at calc(100% - 150px) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  transition: transform 0.6s var(--ease-out), background 0.6s;
+}
+.ticket:nth-child(even) { margin-left: clamp(0rem, 6vw, 5rem); }
+.ticket:hover { transform: translateY(-6px) rotate(-0.4deg); background: linear-gradient(120deg, #2c2338, var(--prune) 70%); }
+
+.ticket__main { padding: clamp(1.5rem, 3vw, 2.5rem); }
+.ticket__label {
+  font-size: var(--t-xs);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--or);
+}
+.ticket__name { font-size: var(--t-2xl); margin: 0.4rem 0 0.5rem; }
+.ticket__project { color: var(--texte-doux); margin-bottom: 1.5rem; }
+.ticket__project strong { font-size: var(--t-lg); color: var(--lavande); }
+.ticket__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1rem 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--ligne);
+}
+.ticket__grid .wide { grid-column: 1 / -1; }
+.ticket__grid dt {
+  font-size: var(--t-xs);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--texte-discret);
+  margin-bottom: 0.25rem;
+}
+.ticket__grid dd { margin: 0; font-size: var(--t-sm); }
+
+.ticket__stub {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: space-between;
+  padding: 2rem 1rem;
+  border-left: 2px dashed rgb(188 165 220 / 0.25);
+  background:
+    repeating-linear-gradient(90deg, rgb(197 161 91 / 0.5) 0 2px, transparent 2px 5px, rgb(197 161 91 / 0.5) 5px 6px, transparent 6px 11px) bottom 4.5rem center / 70% 36px no-repeat,
+    linear-gradient(180deg, rgb(53 32 78 / 0.6), rgb(53 32 78 / 0.2));
+}
+.ticket__year {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--f-titre);
+  font-size: var(--t-xl);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--or);
+}
+.ticket__stub .sparkle { width: 22px; height: 22px; }
+.ticket__code { font-size: var(--t-xs); letter-spacing: 0.25em; color: var(--texte-discret); }
+
+@media (max-width: 640px) {
+  .ticket { grid-template-columns: 1fr; -webkit-mask: none; mask: none; }
+  .ticket:nth-child(even) { margin-left: 0; }
+  .ticket__stub {
+    grid-row: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    border-left: 0;
+    border-bottom: 2px dashed rgb(188 165 220 / 0.25);
+    background: linear-gradient(90deg, rgb(53 32 78 / 0.6), rgb(53 32 78 / 0.2));
+  }
+  .ticket__year { writing-mode: horizontal-tb; transform: none; font-size: var(--t-lg); }
+}

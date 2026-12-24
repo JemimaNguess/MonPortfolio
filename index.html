@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Jemima N'Guessan · Développeuse web &amp; mobile — Digital Elegance</title>
+  <meta name="description" content="Portfolio de Jemima N'Guessan, développeuse web et mobile et étudiante en Génie Logiciel. Des idées. Du code. De l'impact.">
+  <meta name="theme-color" content="#141218">
+  <meta name="author" content="Jemima N'Guessan">
+
+  <!-- Partage (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Jemima N'Guessan — Digital Elegance">
+  <meta property="og:description" content="Des idées. Du code. De l'impact.">
+  <meta property="og:image" content="assets/brand/favicon-512.png">
+  <meta property="og:locale" content="fr_FR">
+
+  <!-- Favicons : monogramme JN -->
+  <link rel="icon" href="assets/brand/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/brand/favicon-192.png">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+
+  <!-- Typographies officielles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,500&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+
+  <link rel="preload" as="image" href="assets/brand/monogramme.webp" type="image/webp">
+
+  <link rel="stylesheet" href="css/tokens.css?v=2">
+  <link rel="stylesheet" href="css/base.css?v=2">
+  <link rel="stylesheet" href="css/components.css?v=2">
+  <link rel="stylesheet" href="css/sections/hero.css?v=2">
+  <link rel="stylesheet" href="css/sections/about.css?v=2">
+  <link rel="stylesheet" href="css/sections/skills.css?v=2">
+  <link rel="stylesheet" href="css/sections/projects.css?v=2">
+  <link rel="stylesheet" href="css/sections/hackathons.css?v=2">
+  <link rel="stylesheet" href="css/sections/parcours.css?v=2">
+  <link rel="stylesheet" href="css/sections/contact.css?v=2">
+
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <!-- Symbole réutilisable : étoile 4 branches de la charte -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.6 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5Z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.7 4.8 6.1V21h-4v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></g></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></g></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6m0-6-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+    <!-- Valeurs de marque (charte) -->
+    <symbol id="v-innovation" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M18 33c0-4-5-6.5-5-13a11 11 0 0 1 22 0c0 6.5-5 9-5 13Z"/><path d="M19 38h10M21 42h6M24 4V1M38 9l2-2M10 9 8 7M44 20h3M1 20h3"/></g></symbol>
+    <symbol id="v-excellence" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 17 15 7h18l7 10-16 24Z"/><path d="M8 17h32M15 7l5 10 4-10 4 10 5-10M20 17l4 24 4-24"/></g></symbol>
+    <symbol id="v-creativite" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m16 14-10 10 10 10M32 14l10 10-10 10M27 9l-6 30"/></g></symbol>
+    <symbol id="v-engagement" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l8-8 8 3 6-3 8 2 12 7"/><path d="M45 21 35 31l-7 4-9-6-8-1M11 12l-8 8M19 15l-4 6c-1 2 1 4 3 3l6-4 6 5 3-2"/><path d="M14 31l3 3M18 28l4 4M24 33l2 2"/></g></symbol>
+    <symbol id="v-impact" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h38M10 42V30h6v12M21 42V22h6v20M32 42V14h6v28"/><path d="M8 22 20 12l7 4L42 4M35 4h7v7"/></g></symbol>
+  </svg>
+
+  <!-- ================= INTRO ================= -->
+  <div class="intro" id="intro">
+    <div class="intro__panel intro__panel--top"></div>
+    <div class="intro__panel intro__panel--bottom"></div>
+    <div class="intro__content" aria-hidden="true">
+      <img class="intro__logo" src="assets/brand/monogramme.webp" alt="" width="720" height="594">
+      <p class="intro__tag">Digital Elegance</p>
+    </div>
+    <button class="intro__skip" type="button" tabindex="-1">Passer</button>
+  </div>
+
+  <div class="progress" aria-hidden="true"></div>
+
+  <!-- ================= EN-TÊTE ================= -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a class="nav__brand" href="#accueil" aria-label="Jemima N'Guessan — retour à l'accueil">
+        <img src="assets/brand/monogramme.webp" alt="" width="720" height="594">
+        <span>Jemima N'Guessan</span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <ul class="nav__links">
+          <li><a href="#a-propos">À propos</a></li>
+          <li><a href="#competences">Compétences</a></li>
+          <li><a href="#projets">Projets</a></li>
+          <li><a href="#hackathons">Hackathons</a></li>
+          <li><a href="#parcours">Parcours</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--ghost btn--sm nav__cta" href="#contact">Me contacter</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" aria-label="Menu" inert>
+    <ol>
+      <li><a href="#accueil">Accueil</a></li>
+      <li><a href="#a-propos">À propos</a></li>
+      <li><a href="#competences">Compétences</a></li>
+      <li><a href="#projets">Projets</a></li>
+      <li><a href="#hackathons">Hackathons</a></li>
+      <li><a href="#parcours">Parcours</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ol>
+    <p class="menu__foot">Des idées. Du code. De l'impact.</p>
+  </div>
+
+  <main id="contenu">
+    <!-- ================= A. ACCUEIL ================= -->
+    <section class="hero" id="accueil" aria-labelledby="hero-title">
+      <canvas class="hero__scene" aria-hidden="true"></canvas>
+
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <p class="hero__eyebrow" data-hero>
+            <svg class="sparkle" aria-hidden="true"><use href="#i-sparkle"/></svg>
+            Digital Elegance
+            <span class="rule" aria-hidden="true"></span>
+          </p>
+
+          <h1 class="hero__title" id="hero-title">
+            <span class="line"><span data-hero-line>Jemima</span></span>
+            <span class="line last"><span data-hero-line class="or">N'Guessan</span></span>
+          </h1>
+
+          <p class="hero__role" data-hero>
+            <span>Développeuse web &amp; mobile</span>
+            <svg class="sparkle sep" aria-hidden="true"><use href="#i-sparkle"/></svg>
+            <span>Étudiante en Génie Logiciel</span>
+          </p>
+
+          <p class="hero__slogan" data-slogan>Des idées. Du code. De l'impact.</p>
+
+          <p class="hero__lead" data-hero>
+            Je conçois des sites, des applications mobiles et des plateformes de gestion,
+            du design de l'interface jusqu'à la base de données.
+          </p>
+
+          <div class="hero__actions" data-hero>
+            <a class="btn btn--or" href="#projets">
+              Découvrir mes projets
+              <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="#contact">Me contacter</a>
+          </div>
+        </div>
+
+        <div class="hero__visual" data-hero-visual>
+          <div class="hero__fallback" aria-hidden="true"></div>
+          <span class="corner corner--tl" aria-hidden="true"></span>
+          <span class="corner corner--br" aria-hidden="true"></span>
+          <img class="hero__logo" src="assets/brand/monogramme.webp" width="720" height="594"
+               alt="Monogramme JN de Jemima N'Guessan">
+        </div>
+      </div>
+
+      <div class="hero__foot">
+        <div class="container">
+          <a class="scroll-cue" href="#a-propos">
+            <span class="scroll-cue__line" aria-hidden="true"></span>
+            Défiler
+          </a>
+          <span class="hero__code" aria-hidden="true">&lt;/&gt; Abidjan · Côte d'Ivoire</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= B. À PROPOS ================= -->
+    <section class="section about" id="a-propos" aria-labelledby="about-title">
+      <div class="container">
+        <header class="s-head" data-reveal>
+          <p class="s-eyebrow"><span class="s-num">01</span> À propos</p>
+          <h2 class="s-title" id="about-title">Le code, <em class="elegant or">avec une âme.</em></h2>
+        </header>
+
+        <div class="about__grid">
+          <figure class="portrait" data-reveal>
+            <div class="portrait__arch">
+              <picture>
+                <source srcset="assets/img/portrait.webp" type="image/webp">
+                <img src="assets/img/portrait.jpg" width="900" height="1200" loading="lazy" decoding="async"
+                     alt="Portrait professionnel de Jemima N'Guessan">
+              </picture>
+            </div>
+            <svg class="portrait__orbit" viewBox="0 0 400 520" aria-hidden="true">
+              <ellipse cx="200" cy="300" rx="215" ry="56" transform="rotate(-14 200 300)" />
+            </svg>
+            <svg class="sparkle portrait__star portrait__star--a" aria-hidden="true"><use href="#i-sparkle"/></svg>
+            <svg class="sparkle portrait__star portrait__star--b" aria-hidden="true"><use href="#i-sparkle"/></svg>
+            <figcaption>
+              <svg aria-hidden="true"><use href="#i-pin"/></svg> Abidjan, Côte d'Ivoire
+            </figcaption>
+          </figure>
+
+          <div class="about__content">
+            <p class="about__lead" data-reveal>
+              Je suis <strong>Jemima N'Guessan</strong>, développeuse web et mobile basée à Abidjan.
+              Étudiante en <strong>Licence Génie Logiciel à l'UIYA</strong>, je travaille aussi en freelance
+              et je forme des apprenants au développement web chez <strong>TEAMINNOVATION</strong>.
+            </p>
+
+            <blockquote class="about__quote" data-reveal>
+              <svg class="sparkle" aria-hidden="true"><use href="#i-sparkle"/></svg>
+              <p>« Le code permet de résoudre de vrais problèmes, pour de vraies personnes. »</p>
+              <footer>Ma vision du développement</footer>
+            </blockquote>
+
+            <div class="facets">
+              <article class="facet" data-reveal>
+                <span class="facet__num">i.</span>
+                <h3>Parcours universitaire</h3>
+                <p>Licence Génie Logiciel à l'UIYA <span class="placeholder">[nom complet de l'université]</span>, depuis octobre 2024.
+                   <span class="placeholder">[À COMPLÉTER : parcours avant l'UIYA]</span></p>
+              </article>
+              <article class="facet" data-reveal>
+                <span class="facet__num">ii.</span>
+                <h3>Ce qui me passionne</h3>
+                <p>Le moment où la technologie rencontre le design et l'intelligence artificielle :
+                   vision par ordinateur, applications mobiles, interfaces soignées, au service de domaines utiles comme la santé.</p>
+              </article>
+              <article class="facet" data-reveal>
+                <span class="facet__num">iii.</span>
+                <h3>Mes ambitions</h3>
+                <p>Terminer ma Licence, puis poursuivre en Master Big Data et Intelligence Artificielle, idéalement à l'international.
+                   Mon cap : créer des solutions d'IA utiles pour l'Afrique, notamment dans la santé.</p>
+              </article>
+            </div>
+
+            <ul class="about__facts" data-reveal>
+              <li><span>Langues</span>Français · Anglais (intermédiaire)</li>
+              <li><span>Aujourd'hui</span>Étudiante · Freelance · Formatrice</li>
+              <li><span>Signature</span><em class="elegant">L'œil d'une designeuse, la rigueur d'une développeuse.</em></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Valeurs de marque -->
+      <div class="values" aria-label="Mes valeurs">
+        <ul class="container values__list">
+          <li class="value" data-reveal><svg aria-hidden="true"><use href="#v-innovation"/></svg><span>Innovation</span></li>
+          <li class="value" data-reveal><svg aria-hidden="true"><use href="#v-excellence"/></svg><span>Excellence</span></li>
+          <li class="value" data-reveal><svg aria-hidden="true"><use href="#v-creativite"/></svg><span>Créativité</span></li>
+          <li class="value" data-reveal><svg aria-hidden="true"><use href="#v-engagement"/></svg><span>Engagement</span></li>
+          <li class="value" data-reveal><svg aria-hidden="true"><use href="#v-impact"/></svg><span>Impact</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= C. COMPÉTENCES ================= -->
+    <section class="section skills" id="competences" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="s-head" data-reveal>
+          <p class="s-eyebrow"><span class="s-num">02</span> Compétences</p>
+          <h2 class="s-title" id="skills-title">Ma constellation <em class="elegant or">technique.</em></h2>
+          <p class="s-intro">Ni jauges ni pourcentages : les technologies avec lesquelles je construis, regroupées par univers.
+            Survolez ou sélectionnez un univers pour l'allumer.</p>
+        </header>
+
+        <div class="skills__grid">
+          <ol class="skills__list" role="list">
+            <li class="skill-cat" data-cat="0">
+              <button type="button" class="skill-cat__btn" aria-pressed="true">
+                <span class="skill-cat__num">01</span><span class="skill-cat__name">Front-end</span>
+              </button>
+              <ul class="chips"><li>React</li><li>Next.js</li><li>Angular</li></ul>
+            </li>
+            <li class="skill-cat" data-cat="1">
+              <button type="button" class="skill-cat__btn" aria-pressed="false">
+                <span class="skill-cat__num">02</span><span class="skill-cat__name">Back-end</span>
+              </button>
+              <ul class="chips"><li>Laravel</li><li>PHP</li><li>Spring Boot</li><li>FastAPI</li></ul>
+            </li>
+            <li class="skill-cat" data-cat="2">
+              <button type="button" class="skill-cat__btn" aria-pressed="false">
+                <span class="skill-cat__num">03</span><span class="skill-cat__name">Mobile</span>
+              </button>
+              <ul class="chips"><li>React Native</li><li>Expo</li></ul>
+            </li>
+            <li class="skill-cat" data-cat="3" data-short="IA">
+              <button type="button" class="skill-cat__btn" aria-pressed="false">
+                <span class="skill-cat__num">04</span><span class="skill-cat__name">IA &amp; données</span>
+              </button>
+              <ul class="chips"><li>Python</li><li>OpenCV</li><li>Pandas</li><li>NumPy</li></ul>
+            </li>
+            <li class="skill-cat" data-cat="4" data-short="Données">
+              <button type="button" class="skill-cat__btn" aria-pressed="false">
+                <span class="skill-cat__num">05</span><span class="skill-cat__name">Bases de données</span>
+              </button>
+              <ul class="chips"><li>MySQL</li><li>SQL Server</li></ul>
+            </li>
+            <li class="skill-cat" data-cat="5" data-short="Outils">
+              <button type="button" class="skill-cat__btn" aria-pressed="false">
+                <span class="skill-cat__num">06</span><span class="skill-cat__name">Outils &amp; environnements</span>
+              </button>
+              <ul class="chips"><li>Git</li><li>GitHub</li><li>Figma</li></ul>
+            </li>
+          </ol>
+
+          <div class="skills__sky" aria-hidden="true">
+            <svg class="sky" viewBox="0 0 600 600"></svg>
+          </div>
+        </div>
+        <p class="skills__note"><span class="placeholder">[À COMPLÉTER : autres technologies à ajouter]</span></p>
+      </div>
+    </section>
+
+    <!-- ================= D. PROJETS ================= -->
+    <section class="section projects" id="projets" aria-labelledby="projects-title">
+      <div class="projects__pin">
+        <div class="container projects__head">
+          <header class="s-head" data-reveal>
+            <p class="s-eyebrow"><span class="s-num">03</span> Projets</p>
+            <h2 class="s-title" id="projects-title">Des idées devenues <em class="elegant or">produits.</em></h2>
+          </header>
+          <p class="projects__counter" aria-hidden="true"><span class="projects__current">01</span> / 03</p>
+        </div>
+
+        <div class="projects__viewport">
+          <div class="projects__track">
+
+            <article class="project project--featured" style="--accent: 188 165 220">
+              <a class="project__visual" href="projets/pointage-reconnaissance-faciale.html" tabindex="-1" aria-hidden="true" data-tilt>
+                <span class="project__index">01</span>
+                <svg class="project__motif" viewBox="0 0 200 200">
+                  <path d="M40 70V40h30M130 40h30v30M160 130v30h-30M70 160H40v-30" />
+                  <ellipse cx="100" cy="95" rx="32" ry="40" />
+                  <path d="M86 88h.1M114 88h.1M88 114c7 6 17 6 24 0" />
+                  <path class="scan" d="M48 100h104" />
+                </svg>
+                <span class="project__badge">Aperçu à venir</span>
+              </a>
+              <div class="project__body">
+                <p class="project__kicker">IA · Projet phare</p>
+                <h3 class="project__title"><a href="projets/pointage-reconnaissance-faciale.html">Pointage par reconnaissance faciale</a></h3>
+                <p class="project__desc">Une borne reconnaît le visage de l'employé et enregistre automatiquement son arrivée et son départ.</p>
+                <dl class="project__meta">
+                  <div><dt>Problématique</dt><dd>Les feuilles de présence papier sont lentes et faciles à contourner.</dd></div>
+                  <div><dt>Fonctionnalités</dt><dd>Détection et reconnaissance du visage · pointage automatique des arrivées et départs · enregistrement en base</dd></div>
+                </dl>
+                <ul class="tags"><li>Python</li><li>FastAPI</li><li>MySQL</li><li>Vision par ordinateur</li></ul>
+                <div class="project__links">
+                  <a class="btn btn--or btn--sm" href="projets/pointage-reconnaissance-faciale.html">Étude de cas <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                  <span class="link-todo"><svg aria-hidden="true"><use href="#i-github"/></svg> GitHub [À COMPLÉTER]</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project" style="--accent: 221 175 194">
+              <a class="project__visual project__visual--shot" href="projets/akwaba.html" tabindex="-1" aria-hidden="true" data-tilt>
+                <img src="assets/img/projets/akwaba.webp" alt="" width="1440" height="900" loading="lazy" decoding="async">
+                <span class="project__index">02</span>
+                <span class="project__badge project__badge--live"><span class="dot"></span>En ligne</span>
+              </a>
+              <div class="project__body">
+                <p class="project__kicker">IA · Application web</p>
+                <h3 class="project__title"><a href="projets/akwaba.html">Akwaba</a></h3>
+                <p class="project__desc">Apprendre une langue en la vivant : on traduit ses propres phrases, on converse avec un personnage IA dans des scènes du quotidien et on révise ses mots.</p>
+                <dl class="project__meta">
+                  <div><dt>Problématique</dt><dd>Les applis d'apprentissage classiques proposent des phrases hors contexte, peu de vraie conversation et très peu de langues africaines.</dd></div>
+                  <div><dt>Fonctionnalités</dt><dd>Traductions transformées en leçons · scènes de conversation avec un personnage IA · carnet de mots et répétition espacée · quiz personnalisés · baoulé, dioula, wolof, fon, bambara… · progression synchronisée en ligne</dd></div>
+                </dl>
+                <ul class="tags"><li>React</li><li>Vite</li><li>Node.js serverless</li><li>PostgreSQL (Neon)</li><li>Gemini</li></ul>
+                <div class="project__links">
+                  <a class="btn btn--or btn--sm" href="https://akwaba-kappa.vercel.app" target="_blank" rel="noopener">Voir la démo <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+                  <a class="btn btn--ghost btn--sm" href="https://github.com/JemimaNguess/akwaba" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg> Code</a>
+                  <a class="project__more" href="projets/akwaba.html">Étude de cas →</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project" style="--accent: 197 161 91">
+              <a class="project__visual project__visual--shot" href="https://jemimanguess.github.io/maison-gourmande/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" data-tilt>
+                <img src="assets/img/projets/maison-gourmande.webp" alt="" width="1440" height="900" loading="lazy" decoding="async">
+                <span class="project__index">03</span>
+                <span class="project__badge project__badge--live"><span class="dot"></span>En ligne</span>
+              </a>
+              <div class="project__body">
+                <p class="project__kicker">Front-end · Site vitrine immersif</p>
+                <h3 class="project__title"><a href="https://jemimanguess.github.io/maison-gourmande/" target="_blank" rel="noopener">Maison Gourmande</a></h3>
+                <p class="project__desc">Site vitrine immersif d'une pâtisserie artisanale haut de gamme (fictive) à Abidjan, conçu comme projet de portfolio front-end.</p>
+                <dl class="project__meta">
+                  <div><dt>Objectif</dt><dd>Créer une expérience haut de gamme, animée et accessible, sans framework, sans backend et sans base de données.</dd></div>
+                  <div><dt>Fonctionnalités</dt><dd>Hero vidéo avec particules · 24 créations filtrables avec commande WhatsApp · scènes épinglées et défilement horizontal · galerie avec lightbox accessible au clavier · formulaire validé en JavaScript</dd></div>
+                </dl>
+                <ul class="tags"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>GSAP</li><li>ScrollTrigger</li></ul>
+                <div class="project__links">
+                  <a class="btn btn--or btn--sm" href="https://jemimanguess.github.io/maison-gourmande/" target="_blank" rel="noopener">Voir la démo <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+                  <a class="btn btn--ghost btn--sm" href="https://github.com/JemimaNguess/maison-gourmande" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg> Code</a>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= E. HACKATHONS ================= -->
+    <section class="section hackathons" id="hackathons" aria-labelledby="hack-title">
+      <div class="container">
+        <header class="s-head" data-reveal>
+          <p class="s-eyebrow"><span class="s-num">04</span> Hackathons &amp; compétitions</p>
+          <h2 class="s-title" id="hack-title">Livrer vite, <em class="elegant or">ensemble.</em></h2>
+          <p class="s-intro">Les hackathons m'ont appris à livrer sous pression et à travailler en équipe.
+            Uniquement mes participations réelles : les détails manquants sont signalés.</p>
+        </header>
+
+        <ol class="tickets">
+          <li class="ticket" data-reveal>
+            <div class="ticket__main">
+              <p class="ticket__label">Hackathon</p>
+              <h3 class="ticket__name">HabiHack 2025</h3>
+              <p class="ticket__project">Projet : <strong class="elegant">SantéAI</strong></p>
+              <dl class="ticket__grid">
+                <div><dt>Organisateur</dt><dd><span class="placeholder">[À COMPLÉTER]</span></dd></div>
+                <div><dt>Thématique</dt><dd><span class="placeholder">[À COMPLÉTER]</span></dd></div>
+                <div><dt>Problématique</dt><dd><span class="placeholder">[À COMPLÉTER]</span></dd></div>
+                <div><dt>Équipe &amp; rôle</dt><dd><span class="placeholder">[À COMPLÉTER]</span></dd></div>
+                <div class="wide"><dt>Solution développée</dt><dd>SantéAI. <span class="placeholder">[À COMPLÉTER : description]</span></dd></div>
+                <div><dt>Technologies</dt><dd><span class="placeholder">[À COMPLÉTER]</span></dd></div>
+                <div><dt>Résultat</dt><dd><span class="placeholder">[À COMPLÉTER ou supprimer]</span></dd></div>
+              </dl>
+            </div>
+            <div class="ticket__stub" aria-hidden="true">
+              <span class="ticket__year">2025</span>
+              <svg class="sparkle"><use href="#i-sparkle"/></svg>
+              <span class="ticket__code">JN·01</span>
+            </div>
+          </li>
+
+          <li class="ticket" data-reveal>
+            <div class="ticket__main">
+              <p class="ticket__label">Hackathon</p>
+              <h3 class="ticket__name">Clapay</h3>
+              <p class="ticket__project">Projet : <span class="placeholder">[À COMPLÉTER]</span></p>
+              <dl class="ticket__grid">
+                <div><dt>Organisateur</dt><dd><span class="placeholder">[À COMPLÉTER]</span></dd></div>
+                <div><dt>Thématique</dt><dd><span class="placeholder">[À COMPLÉTER]</span></dd></div>
+                <div><dt>Problématique</dt><dd><span class="placeholder">[À COMPLÉTER]</span></dd></div>
+                <div><dt>Équipe &amp; rôle</dt><dd><span class="placeholder">[À COMPLÉTER]</span></dd></div>
+                <div class="wide"><dt>Solution développée</dt><dd><span class="placeholder">[À COMPLÉTER]</span></dd></div>
+                <div><dt>Technologies</dt><dd><span class="placeholder">[À COMPLÉTER]</span></dd></div>
+                <div><dt>Résultat</dt><dd><span class="placeholder">[À COMPLÉTER ou supprimer]</span></dd></div>
+              </dl>
+            </div>
+            <div class="ticket__stub" aria-hidden="true">
+              <span class="ticket__year">[Année]</span>
+              <svg class="sparkle"><use href="#i-sparkle"/></svg>
+              <span class="ticket__code">JN·02</span>
+            </div>
+          </li>
+
+          <li class="ticket" data-reveal>
+            <div class="ticket__main">
+              <p class="ticket__label">Hackathon</p>
+              <h3 class="ticket__name">VIBEATHON</h3>
+              <p class="ticket__project">Projet : <span class="placeholder">[À COMPLÉTER]</span></p>
+              <dl class="ticket__grid">
+                <div><dt>Organisateur</dt><dd><span class="placeholder">[À COMPLÉTER]</span></dd></div>
+                <div><dt>Thématique</dt><dd><span class="placeholder">[À COMPLÉTER]</span></dd></div>
+                <div><dt>Problématique</dt><dd><span class="placeholder">[À COMPLÉTER]</span></dd></div>
+                <div><dt>Équipe &amp; rôle</dt><dd><span class="placeholder">[À COMPLÉTER]</span></dd></div>
+                <div class="wide"><dt>Solution développée</dt><dd><span class="placeholder">[À COMPLÉTER]</span></dd></div>
+                <div><dt>Technologies</dt><dd><span class="placeholder">[À COMPLÉTER]</span></dd></div>
+                <div><dt>Résultat</dt><dd><span class="placeholder">[À COMPLÉTER ou supprimer]</span></dd></div>
+              </dl>
+            </div>
+            <div class="ticket__stub" aria-hidden="true">
+              <span class="ticket__year">[Année]</span>
+              <svg class="sparkle"><use href="#i-sparkle"/></svg>
+              <span class="ticket__code">JN·03</span>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= F & G. PARCOURS : FORMATIONS, CERTIFICATIONS, EXPÉRIENCES ================= -->
+    <section class="section parcours" id="parcours" aria-labelledby="parcours-title">
+      <div class="container">
+        <header class="s-head" data-reveal>
+          <p class="s-eyebrow"><span class="s-num">05</span> Parcours</p>
+          <h2 class="s-title" id="parcours-title">Le fil <em class="elegant">d'or.</em></h2>
+        </header>
+
+        <div class="parcours__grid">
+          <div class="thread-block">
+            <h3 class="thread-block__title">Formations &amp; certifications</h3>
+            <ol class="thread" data-thread>
+              <li class="thread__item" data-reveal>
+                <p class="thread__date">Oct. 2024 — aujourd'hui</p>
+                <h4>Licence Génie Logiciel</h4>
+                <p class="thread__place">UIYA · Abidjan</p>
+                <p>Formation en cours. <span class="placeholder">[À COMPLÉTER : matières clés, projets de fin d'année]</span></p>
+              </li>
+              <li class="thread__item" data-reveal>
+                <p class="thread__date"><span class="placeholder">[Année]</span></p>
+                <h4>Baccalauréat <span class="placeholder">[À COMPLÉTER]</span></h4>
+                <p class="thread__place"><span class="placeholder">[Établissement]</span></p>
+              </li>
+              <li class="thread__item thread__item--todo" data-reveal>
+                <p class="thread__date">Certifications</p>
+                <h4><span class="placeholder">[À COMPLÉTER : nom de la certification]</span></h4>
+                <p class="thread__place"><span class="placeholder">[Organisme · année · lien de vérification]</span></p>
+              </li>
+              <li class="thread__item thread__item--todo" data-reveal>
+                <p class="thread__date">Formations complémentaires</p>
+                <h4><span class="placeholder">[À COMPLÉTER]</span></h4>
+              </li>
+            </ol>
+          </div>
+
+          <div class="thread-block">
+            <h3 class="thread-block__title">Expériences</h3>
+            <ol class="thread" data-thread>
+              <li class="thread__item" data-reveal>
+                <p class="thread__date">Juil. — août 2026</p>
+                <h4>Stagiaire</h4>
+                <p class="thread__place">STRATAIGE · cabinet comptable</p>
+                <p>Comprendre un métier avant d'écrire la moindre ligne de code.
+                  <span class="placeholder">[À COMPLÉTER : missions réalisées]</span></p>
+              </li>
+              <li class="thread__item" data-reveal>
+                <p class="thread__date"><span class="placeholder">[Dates]</span></p>
+                <h4>Formatrice en développement web</h4>
+                <p class="thread__place">TEAMINNOVATION</p>
+                <p>Former des apprenants au développement web, et expliquer simplement des choses complexes.</p>
+              </li>
+              <li class="thread__item" data-reveal>
+                <p class="thread__date"><span class="placeholder">[Depuis…]</span></p>
+                <h4>Développeuse web &amp; mobile freelance</h4>
+                <p class="thread__place">Clients en Côte d'Ivoire et à l'étranger</p>
+                <p>Sites vitrines, applications de gestion, applications mobiles et design UI/UX, du besoin jusqu'à la mise en ligne.</p>
+              </li>
+              <li class="thread__item thread__item--todo" data-reveal>
+                <p class="thread__date">Engagement associatif</p>
+                <h4><span class="placeholder">[À COMPLÉTER ou supprimer]</span></h4>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= H. CONTACT ================= -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container contact__grid">
+        <div class="contact__intro">
+          <header class="s-head" data-reveal>
+            <p class="s-eyebrow"><span class="s-num">06</span> Contact</p>
+            <h2 class="s-title contact__title" id="contact-title">Créons quelque chose <em class="elegant or">d'élégant.</em></h2>
+          </header>
+          <p class="contact__text" data-reveal>
+            Un stage, un poste, une équipe de hackathon ou un projet à imaginer ensemble ?
+            Écrivez-moi : je réponds sous 48 heures.
+          </p>
+
+          <ul class="channels" data-reveal>
+            <li class="channel">
+              <a href="mailto:jemimaoceanenguessan@gmail.com" class="channel__link">
+                <span class="channel__icon"><svg aria-hidden="true"><use href="#i-mail"/></svg></span>
+                <span><span class="channel__label">E-mail</span>jemimaoceanenguessan@gmail.com</span>
+              </a>
+              <button type="button" class="channel__copy" data-copy="jemimaoceanenguessan@gmail.com" aria-label="Copier l'adresse e-mail">
+                <svg aria-hidden="true"><use href="#i-copy"/></svg>
+              </button>
+            </li>
+            <li class="channel">
+              <a href="https://github.com/JemimaNguess" class="channel__link" target="_blank" rel="noopener">
+                <span class="channel__icon"><svg aria-hidden="true"><use href="#i-github"/></svg></span>
+                <span><span class="channel__label">GitHub</span>github.com/JemimaNguess</span>
+              </a>
+            </li>
+            <li class="channel channel--todo">
+              <span class="channel__link">
+                <span class="channel__icon"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></span>
+                <span><span class="channel__label">LinkedIn</span><span class="placeholder">[À COMPLÉTER : lien LinkedIn]</span></span>
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <form class="form" name="contact" method="POST" data-netlify="true" netlify-honeypot="adresse" data-reveal novalidate>
+          <input type="hidden" name="form-name" value="contact">
+          <p class="sr-only"><label>Ne pas remplir : <input name="adresse" tabindex="-1" autocomplete="off"></label></p>
+
+          <div class="field">
+            <input id="f-name" name="nom" type="text" autocomplete="name" required placeholder=" ">
+            <label for="f-name">Votre nom</label>
+          </div>
+          <div class="field">
+            <input id="f-email" name="email" type="email" autocomplete="email" required placeholder=" ">
+            <label for="f-email">Votre e-mail</label>
+          </div>
+          <fieldset class="field field--choices">
+            <legend>Objet</legend>
+            <div class="choices">
+              <label><input type="radio" name="objet" value="Stage" checked><span>Stage</span></label>
+              <label><input type="radio" name="objet" value="Emploi"><span>Emploi</span></label>
+              <label><input type="radio" name="objet" value="Collaboration"><span>Collaboration</span></label>
+              <label><input type="radio" name="objet" value="Hackathon"><span>Hackathon</span></label>
+              <label><input type="radio" name="objet" value="Autre"><span>Autre</span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <textarea id="f-message" name="message" rows="5" required placeholder=" "></textarea>
+            <label for="f-message">Votre message</label>
+          </div>
+
+          <button class="btn btn--or form__submit" type="submit">
+            Envoyer le message <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+          </button>
+          <p class="form__status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= PIED DE PAGE ================= -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a class="footer__brand" href="#accueil" aria-label="Retour en haut">
+        <img src="assets/brand/monogramme.webp" alt="" width="720" height="594" loading="lazy">
+        <span>
+          <strong>Jemima N'Guessan</strong>
+          <em class="elegant">Des idées. Du code. De l'impact.</em>
+        </span>
+      </a>
+      <nav class="footer__nav" aria-label="Pied de page">
+        <a href="#a-propos">À propos</a>
+        <a href="#projets">Projets</a>
+        <a href="#hackathons">Hackathons</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="footer__social">
+        <a href="https://github.com/JemimaNguess" target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a>
+        <a href="mailto:jemimaoceanenguessan@gmail.com" aria-label="E-mail"><svg aria-hidden="true"><use href="#i-mail"/></svg></a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>© 2026 Jemima N'Guessan · Digital Elegance</p>
+      <a href="#accueil" class="footer__top">Retour en haut ↑</a>
+    </div>
+  </footer>
+
+  <div class="cursor" aria-hidden="true"><div class="cursor__ring"></div><div class="cursor__dot"></div></div>
+
+  <!-- GSAP (animations) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="js/modules/intro.js?v=2" defer></script>
+  <script src="js/modules/nav.js?v=2" defer></script>
+  <script src="js/modules/scroll-progress.js?v=2" defer></script>
+  <script src="js/modules/cursor.js?v=2" defer></script>
+  <script src="js/modules/hero.js?v=2" defer></script>
+  <script src="js/modules/hero-scene.js?v=2" defer></script>
+  <script src="js/modules/reveal.js?v=2" defer></script>
+  <script src="js/modules/skills.js?v=2" defer></script>
+  <script src="js/modules/projects.js?v=2" defer></script>
+  <script src="js/modules/contact.js?v=2" defer></script>
+  <script src="js/main.js?v=2" defer></script>
+</body>
+</html>
